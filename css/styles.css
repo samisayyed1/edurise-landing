@@ -333,12 +333,11 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .play::before, .play::after {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%;
-  background: rgba(224, 31, 38, .5);
-  opacity: 0; pointer-events: none;
+  pointer-events: none;
 }
 :is(.vcard, .film__card) .play::before { animation: play-ripple 2.6s cubic-bezier(.2, .7, .3, 1) infinite; }
 :is(.vcard, .film__card) .play::after { animation: play-ripple 2.6s cubic-bezier(.2, .7, .3, 1) 1.3s infinite; }
-@keyframes play-ripple { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.75); opacity: 0; } }
+@keyframes play-ripple { 0% { box-shadow: 0 0 0 0 rgba(224, 31, 38, .55); } 100% { box-shadow: 0 0 0 30px rgba(224, 31, 38, 0); } }
 .play svg { position: relative; display: block; width: 54%; height: 54%; fill: currentColor; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; overflow: visible; }
 .play--lg { width: 96px; height: 96px; }
 :is(.vcard, .film__card, .voice):is(:hover, :focus-visible) .play {
@@ -349,7 +348,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .float { position: absolute; }
 .float--a {
-  left: -6%; top: 46%; width: 50%;
+  /* sits beside the centred play button, never on it: right edge = card centre - half the button - 18px */
+  z-index: 3; top: 42%; right: calc(min(400px, 100%) / 2 + 64px); width: clamp(170px, 16.5vw, 240px);
   border-radius: 18px; overflow: hidden;
   border: 6px solid var(--white); box-shadow: var(--shadow-lg);
 }
@@ -787,7 +787,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .vcard__kicker { font-size: 11px; letter-spacing: .12em; }
   .vcard__title { font-size: 23px; }
   .vcard .play { width: 80px; height: 80px; }
-  .float--a { display: none; }
+  .float--a { display: block; top: 44%; right: calc(50% + 54px); width: min(150px, calc(50% - 54px)); border-width: 4px; border-radius: 14px; }
   .float--b { top: 9%; left: 0; padding: 10px 14px 10px 10px; }
   .badge .ico { width: 34px; height: 34px; padding: 7px; }
   .pcard { padding: 20px 18px 14px; border-radius: 22px; margin-top: 30px; }
