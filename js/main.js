@@ -108,7 +108,7 @@
         const s = seatEls[seatsShown++];
         s.classList.remove("next"); s.classList.add("on", "pop");
         setTimeout(() => s.classList.remove("pop"), 260);
-        seatTimer = setTimeout(step, Math.max(28, 260 - seatsTarget * 3));
+        seatTimer = setTimeout(step, Math.max(24, 140 - seatsTarget * 2));
       } else if (seatsShown > seatsTarget) {
         seatEls[--seatsShown].classList.remove("on");
         seatTimer = setTimeout(step, 20);
@@ -145,7 +145,7 @@
   $$("[data-bar]").forEach((b) => barIO.observe(b));
   if (seatWrap) {
     new IntersectionObserver((entries, io) => {
-      if (entries[0].isIntersecting) { seatsVisible = true; setTimeout(fillSeats, 500); io.disconnect(); }
+      if (entries[0].isIntersecting) { seatsVisible = true; setTimeout(fillSeats, 250); io.disconnect(); }
     }, { threshold: 0.3 }).observe(seatWrap);
   }
 
@@ -363,6 +363,7 @@
     const upd = () => {
       const show = pastHero && blocked.size === 0;
       dock.classList.toggle("show", show);
+      root.classList.toggle("dock-on", show);
       dock.setAttribute("aria-hidden", show ? "false" : "true");
       $$("a", dock).forEach((a) => (a.tabIndex = show ? 0 : -1));
     };

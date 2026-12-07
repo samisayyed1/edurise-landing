@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=Instrument+Serif:ital@0;1&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/yahia-poster.webp">
-<link rel="stylesheet" href="css/styles.css?v=2">
+<link rel="stylesheet" href="css/styles.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -67,7 +67,7 @@
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
         <button class="btn btn--ghost btn--lg" type="button" data-video="yahia">
-          <svg class="ico ico--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="ico ico--fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 5.2c0-.9 1-1.5 1.8-1l9.2 5.9c.8.5.8 1.6 0 2.1l-9.2 5.9c-.8.5-1.8-.1-1.8-1z"/></svg>
           Watch Yahia’s message
         </button>
       </div>
@@ -75,18 +75,22 @@
       <!-- progress -->
       <div class="pcard" data-rise style="--d:6" role="group" aria-label="Fundraising progress">
         <div class="pcard__top">
-          <div>
-            <p class="pcard__raised"><span data-raised>$1,300</span></p>
-            <p class="pcard__of">Raised of <strong data-goal>$20,800</strong> Goal</p>
+          <div class="pcard__money">
+            <p class="pcard__raised" data-raised>$1,300</p>
+            <p class="pcard__of">raised of <span data-goal>$20,800</span> goal</p>
           </div>
-          <div class="pcard__stats">
-            <p><strong data-pct>6.25%</strong><span>funded</span></p>
-            <p><strong data-supporters>3</strong><span>Supporters</span></p>
-          </div>
+          <p class="pcard__pct"><span data-pct>6.25%</span><small>funded</small></p>
         </div>
         <div class="bar" role="progressbar" aria-label="Amount raised" aria-valuemin="0" aria-valuemax="100" aria-valuenow="6" aria-valuetext="$1,300 raised of $20,800" data-bar style="--p:6.25%"><span></span></div>
+        <div class="pcard__seathead">
+          <p><strong data-seats-funded>6</strong> of 100 seats funded</p>
+          <p class="pcard__legend"><i class="lg lg--on"></i>Funded <i class="lg lg--next"></i>Next</p>
+        </div>
         <div class="seats" data-seats aria-hidden="true"></div>
-        <p class="pcard__seats"><strong data-seats-funded>6</strong> of 100 seats funded · <span class="muted">$208 funds one seat</span></p>
+        <div class="pcard__foot">
+          <p><strong data-supporters>3</strong> Supporters</p>
+          <a href="#give" class="pcard__link">$208 funds one seat <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
       </div>
     </div>
 
@@ -94,15 +98,14 @@
       <button class="vcard" type="button" data-video="yahia" aria-label="Play video: Yahia introduces his EduRise fundraiser">
         <img src="assets/img/yahia-poster.webp" alt="Yahia introduces his EduRise fundraiser" width="720" height="1280" fetchpriority="high">
         <span class="vcard__shade" aria-hidden="true"></span>
-        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
         <span class="vcard__cap">
-          <span class="vcard__kicker">A message from Yahia</span>
-          <span class="vcard__title">Yahia introduces his EduRise fundraiser</span>
+          <span class="vcard__text">
+            <span class="vcard__kicker">A message from Yahia</span>
+            <span class="vcard__title">Yahia introduces his EduRise fundraiser</span>
+          </span>
+          <span class="play play--inline" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.6 5.2c0-.9 1-1.5 1.8-1l9.2 5.9c.8.5.8 1.6 0 2.1l-9.2 5.9c-.8.5-1.8-.1-1.8-1z"/></svg></span>
         </span>
       </button>
-      <figure class="float float--a" data-parallax="-0.06">
-        <img src="assets/img/class-thumbs-sm.webp" alt="Girls at wooden desks in a decorated tent classroom, one giving a thumbs up" width="888" height="500" loading="eager">
-      </figure>
       <div class="badge float float--b" data-parallax="0.05">
         <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
         <span><strong>Ministry approved</strong><small>Curriculum &amp; land</small></span>
@@ -290,7 +293,7 @@
     </div>
     <button class="film__card" type="button" data-video="film" data-reveal aria-label="Play the talk: Education in Palestine, by Fawwaz Aminuddin">
       <img src="assets/img/film-educide.webp" alt="Title card: Educide, Education in Palestine, with Fawwaz Aminuddin" width="1280" height="720" loading="lazy">
-      <span class="play play--lg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+      <span class="play play--lg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.6 5.2c0-.9 1-1.5 1.8-1l9.2 5.9c.8.5.8 1.6 0 2.1l-9.2 5.9c-.8.5-1.8-.1-1.8-1z"/></svg></span>
     </button>
   </div>
 </section>
@@ -304,18 +307,18 @@
     </header>
     <div class="voices__grid">
       <button class="voice" type="button" data-video="chambers" data-reveal aria-label="Play video: Yusuf Chambers on EduRise">
-        <img src="assets/img/voice-chambers.webp" alt="Yusuf Chambers speaking about EduRise" width="480" height="853" loading="lazy">
-        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <img src="assets/img/voice-chambers.webp" alt="Yusuf Chambers speaking about EduRise" width="480" height="747" loading="lazy">
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.6 5.2c0-.9 1-1.5 1.8-1l9.2 5.9c.8.5.8 1.6 0 2.1l-9.2 5.9c-.8.5-1.8-.1-1.8-1z"/></svg></span>
         <span class="voice__cap"><strong>Yusuf Chambers</strong><span>iERA Co-Founder</span></span>
       </button>
       <button class="voice" type="button" data-video="shibly" data-reveal style="--d:1" aria-label="Play video: Hassan Shibly on EduRise">
-        <img src="assets/img/voice-shibly.webp" alt="Hassan Shibly speaking about EduRise" width="480" height="853" loading="lazy">
-        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <img src="assets/img/voice-shibly.webp" alt="Hassan Shibly speaking about EduRise" width="480" height="832" loading="lazy">
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.6 5.2c0-.9 1-1.5 1.8-1l9.2 5.9c.8.5.8 1.6 0 2.1l-9.2 5.9c-.8.5-1.8-.1-1.8-1z"/></svg></span>
         <span class="voice__cap"><strong>Hassan Shibly, Esq.</strong><span>Muslim Legal</span></span>
       </button>
       <button class="voice" type="button" data-video="vawda" data-reveal style="--d:2" aria-label="Play video: Khalid Vawda on EduRise">
-        <img src="assets/img/voice-vawda.webp" alt="Khalid Vawda speaking about EduRise" width="480" height="853" loading="lazy">
-        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+        <img src="assets/img/voice-vawda.webp" alt="Khalid Vawda speaking about EduRise" width="480" height="795" loading="lazy">
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.6 5.2c0-.9 1-1.5 1.8-1l9.2 5.9c.8.5.8 1.6 0 2.1l-9.2 5.9c-.8.5-1.8-.1-1.8-1z"/></svg></span>
         <span class="voice__cap"><strong>Khalid Vawda</strong><span>Social Intifada</span></span>
       </button>
     </div>
@@ -559,6 +562,6 @@
   <p class="modal__cap" data-modal-cap></p>
 </dialog>
 
-<script src="js/main.js?v=2" defer></script>
+<script src="js/main.js?v=7" defer></script>
 </body>
 </html>
